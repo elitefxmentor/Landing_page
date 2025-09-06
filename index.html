@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereal Platform — Earn Rewards for Everyday Online Activities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0b140f;
+            --card: rgba(19, 42, 27, 0.8);
+            --muted: #8fa696;
+            --text: #e8f7ee;
+            --brand: #4cf0a6;
+            --brand-2: #80ed99;
+            --accent-1: #77ffaa;
+            --accent-2: #85ffca;
+            --accent-3: #66f07e;
+            --danger: #6bff8d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --gradient-1: linear-gradient(135deg, #4cf0a6 0%, #77ffaa 100%);
+            --gradient-2: linear-gradient(135deg, #80ed99 0%, #4cf0a6 100%);
+            --gradient-3: linear-gradient(135deg, #85ffca 0%, #66f07e 100%);
+            --gradient-bg: radial-gradient(1200px 800px at 10% 0%, #1a3a24 0%, var(--bg) 40%), 
+                           radial-gradient(1000px 600px at 90% 10%, #163b21 0%, var(--bg) 50%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+            background: var(--gradient-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        header.hero {
+            padding: 72px 0 36px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: 6px 12px;
+            background: rgba(128, 237, 153, .12);
+            color: var(--brand-2);
+            border: 1px solid rgba(128, 237, 153, .4);
+            border-radius: 999px;
+            font-size: .9rem;
+            letter-spacing: .2px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            margin: 18px 0 12px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: clamp(1rem, 2.2vw, 1.1rem);
+            max-width: 760px;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 26px 0 14px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .65rem;
+            padding: 14px 20px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: var(--gradient-1);
+            color: #04120a;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: rgba(76, 240, 166, .4);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: rgba(76, 240, 166, .1);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 28px;
+            margin-top: 32px;
+        }
+
+        @media (max-width: 920px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02));
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 18px;
+            margin: 10px 0 0;
+            padding: 0;
+        }
+
+        @media (max-width: 700px) {
+            .list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .list li {
+            color: var(--text);
+            list-style: none;
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .list li::before {
+            content: "✓";
+            color: var(--brand-2);
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: rgba(128, 237, 153, 0.1);
+            border-radius: 50%;
+        }
+
+        .section {
+            padding: 36px 0;
+        }
+
+        .section h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin: 0 0 10px;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        @media (max-width: 960px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kicker {
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: .4px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .steps {
+            counter-reset: step;
+            display: grid;
+            gap: 14px;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 56px;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--gradient-1);
+            color: #04120a;
+            font-weight: 800;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            color: var(--muted);
+            font-size: .95rem;
+            transition: all 0.3s ease;
+        }
+
+        .chip:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .notice {
+            margin-top: 10px;
+            font-size: .95rem;
+            color: var(--muted);
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border-left: 3px solid var(--brand);
+        }
+
+        .faq {
+            display: grid;
+            gap: 10px;
+        }
+
+        details {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 12px;
+            padding: 14px 16px;
+            transition: all 0.3s ease;
+        }
+
+        details:hover {
+            border-color: var(--brand);
+        }
+
+        details[open] {
+            background: rgba(255, 255, 255, .05);
+        }
+
+        summary {
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--brand);
+        }
+
+        footer {
+            padding: 36px 0 60px;
+            color: var(--muted);
+            font-size: .92rem;
+            text-align: center;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .1), transparent);
+            margin: 28px 0;
+        }
+
+        .task-icon {
+            font-size: 1.2rem;
+            margin-right: 8px;
+            display: inline-block;
+            width: 28px;
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(76, 240, 166, 0.7);
+            }
+            70% {
+                transform: scale(1.02);
+                box-shadow: 0 0 0 10px rgba(76, 240, 166, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(76, 240, 166, 0);
+            }
+        }
+
+        .leaf-decoration {
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.03;
+            z-index: -1;
+            color: var(--brand);
+        }
+
+        .leaf-1 {
+            top: 10%;
+            right: 5%;
+            transform: rotate(25deg);
+        }
+
+        .leaf-2 {
+            bottom: 20%;
+            left: 5%;
+            transform: rotate(-15deg);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <i class="leaf-decoration leaf-1 fas fa-leaf"></i>
+    <i class="leaf-decoration leaf-2 fas fa-leaf"></i>
+    
+    <header class="hero">
+        <div class="container">
+            <span class="badge">Reward‑Based • Ad + Fintech</span>
+            <h1>Turn Everyday Online Activities into Real Rewards</h1>
+            <p class="sub">Ethereal Platform is a compliant, reward‑based engagement platform. Earn by watching ads, playing games, reading content, and interacting on social media. Withdraw directly to your Nigerian bank account. Not an investment. No get‑rich‑quick promises.</p>
+            
+            <!-- CTA #1: Beginning -->
+            <div class="cta-row" aria-label="Primary call to action">
+                <a class="btn pulse" href="https://wa.me/2348147988653" target="_blank" rel="noopener" aria-label="Get started on WhatsApp">
+                    <i class="fab fa-whatsapp"></i> Get Started on WhatsApp
+                </a>
+                <a class="btn btn-outline" href="#how" aria-label="See how it works">
+                    <i class="fas fa-play-circle"></i> See how it works
+                </a>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">5GB</div>
+                    <div class="stat-label">Welcome Bonus</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10k+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">₦50M+</div>
+                    <div class="stat-label">Earned</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24h</div>
+                    <div class="stat-label">Payouts</div>
+                </div>
+            </div>
+            
+            <div class="hero-grid">
+                <section class="card">
+                    <h2 class="kicker"><i class="fas fa-tasks"></i> What you can do</h2>
+                    <ul class="list" role="list">
+                        <li><span class="task-icon">🎬</span> Watch ads and rewarded videos</li>
+                        <li><span class="task-icon">🎮</span> Play games (e.g., endless runners, puzzles)</li>
+                        <li><span class="task-icon">📖</span> Read articles, stories, and serials</li>
+                        <li><span class="task-icon">📲</span> Social tasks: view links, post or engage</li>
+                        <li><span class="task-icon">🤝</span> Invite friends with your referral link</li>
+                        <li><span class="task-icon">💳</span> Withdraw to your Nigerian bank account</li>
+                    </ul>
+                    <p class="notice">On sign‑up, eligible users may receive a <strong>5GB data bonus</strong>. Terms apply.</p>
+                </section>
+                
+                <aside class="card" aria-label="Highlights">
+                    <h2 class="kicker"><i class="fas fa-star"></i> Why users choose Ethereal</h2>
+                    <div class="chips">
+                        <span class="chip"><i class="fas fa-check-circle"></i> Simple & flexible</span>
+                        <span class="chip"><i class="fas fa-shield-alt"></i> Transparent policies</span>
+                        <span class="chip"><i class="fas fa-university"></i> Bank withdrawals</span>
+                        <span class="chip"><i class="fas fa-user-friends"></i> Referral rewards</span>
+                        <span class="chip"><i class="fas fa-database"></i> Data bonuses</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </header>
+    
+    <section id="how" class="section">
+        <div class="container">
+            <h2><i class="fas fa-cogs"></i> How It Works</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <h3>Registration & Welcome Bonus</h3>
+                    <p>Sign up to access tasks. Eligible new users may receive a welcome bonus such as 5GB data.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Complete Simple Tasks</h3>
+                    <p>Watch ads, play games, read content, or engage with social tasks. Choose what fits your time.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Earn & Track</h3>
+                    <p>Earnings accumulate in your account (displayed in dollars). Stay consistent to grow rewards.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Refer & Boost</h3>
+                    <p>Invite friends and earn referral rewards from their platform activity, according to program terms.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Withdraw Locally</h3>
+                    <p>Withdraw eligible earnings securely to your Nigerian bank account.</p>
+                </div>
+            </div>
+            
+            <div class="hero-grid" style="margin-top: 32px;">
+                <div class="card">
+                    <h2><i class="fas fa-list-alt"></i> Types of Tasks</h2>
+                    <ul class="list" role="list">
+                        <li><span class="task-icon">🎬</span> Watching ads</li>
+                        <li><span class="task-icon">🎮</span> Playing games</li>
+                        <li><span class="task-icon">📖</span> Reading articles & novels</li>
+                        <li><span class="task-icon">📲</span> Social media engagements</li>
+                        <li><span class="task-icon">🤝</span> Referrals</li>
+                    </ul>
+                    <p class="notice">Tasks and availability may vary by user and time. Advertiser guidelines apply.</p>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-shield-alt"></i> Compliance First</h2>
+                    <p>We avoid unrealistic income claims and never position Ethereal as financial advice or an investment. Our focus is on <strong>rewarding engagement</strong> in a transparent, policy‑aligned way that respects platform rules and local regulations.</p>
+                    <ul class="list" role="list">
+                        <li>Clear terms & policies</li>
+                        <li>No get‑rich‑quick language</li>
+                        <li>User privacy respected</li>
+                        <li>Advertiser‑safe content</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CTA #2: Middle -->
+        <div class="container" style="margin-top: 26px; text-align:center">
+            <a class="btn pulse" href="https://wa.me/2348147988653" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp to Get Started
+            </a>
+            <p class="notice">I'll share step‑by‑step onboarding and real user results directly with you on WhatsApp.</p>
+        </div>
+    </section>
+    
+    <div class="divider" role="separator" aria-hidden="true"></div>
+    
+    <section class="section">
+        <div class="container grid-3">
+            <div class="card">
+                <h2><i class="fas fa-gem"></i> What Makes Us Different?</h2>
+                <p>Traditional advertising pays platforms. We share a portion of that value with the people who actually engage — <span class="gradient-text">you</span>. Your time is respected and rewarded.</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-coins"></i> Transparent Rewards</h2>
+                <p>Rewards are credited based on completed tasks and valid engagement. No hidden fees for eligible withdrawals to local banks.</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-hands-helping"></i> Support That Cares</h2>
+                <p>Get quick help via WhatsApp during onboarding. Clear guides make it easy to start and stay consistent.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section">
+        <div class="container">
+            <h2><i class="fas fa-question-circle"></i> FAQs</h2>
+            <div class="faq">
+                <details>
+                    <summary>Is this an investment or financial advice?</summary>
+                    <p>No. Ethereal Platform is a reward‑based engagement platform. You earn by completing tasks like watching ads or playing games. No investment is required.</p>
+                </details>
+                
+                <details>
+                    <summary>How do I withdraw?</summary>
+                    <p>Once you meet the minimum payout threshold and verification requirements, you can request withdrawal to your Nigerian bank account. Processing times may vary.</p>
+                </details>
+                
+                <details>
+                    <summary>How much can I earn?</summary>
+                    <p>Earnings vary based on task availability, your location, time spent, and advertiser demand. We do not guarantee specific income levels.</p>
+                </details>
+                
+                <details>
+                    <summary>Do I get a sign‑up bonus?</summary>
+                    <p>Eligible new users may receive a welcome bonus such as 5GB data, subject to current promotions and terms.</p>
+                </details>
+                
+                <details>
+                    <summary>Are referrals required?</summary>
+                    <p>No. Referrals are optional. They can increase rewards according to the referral program terms but are not mandatory to use the platform.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA #3: End -->
+    <section class="section">
+        <div class="container card" style="text-align:center">
+            <h2>Ready to turn your screen time into rewards?</h2>
+            <p class="sub" style="margin: 0 auto 14px;">Tap below and I'll share all the onboarding details and proofs with you on WhatsApp.</p>
+            <a class="btn pulse" href="https://wa.me/2348147988653" target="_blank" rel="noopener" aria-label="Start on WhatsApp">
+                <i class="fab fa-whatsapp"></i> Start on WhatsApp
+            </a>
+            <p class="notice">By proceeding, you agree to our community rules and acceptable‑use policies.</p>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>Compliance Notice: Ethereal Platform does not promise guaranteed income. Rewards depend on task availability and valid engagement. We follow advertising policies and local regulations. Always use accurate information and avoid misleading claims when sharing about Ethereal.</p>
+            <p>© Ethereal Platform <span id="y"></span>. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
